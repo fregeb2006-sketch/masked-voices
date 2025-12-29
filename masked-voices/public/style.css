@@ -1,0 +1,25 @@
+body {
+  background: #020617;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+.container {
+  margin-top: 150px;
+}
+
+select, button, input {
+  padding: 10px;
+  margin: 10px;
+  font-size: 16px;
+}
+
+#chat {
+  height: 300px;
+  width: 80%;
+  margin: auto;
+  border: 1px solid gray;
+  overflow-y: scroll;
+  padding: 10px;
+}

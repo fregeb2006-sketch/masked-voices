@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Masked Voices</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>🕶️ Masked Voices</h1>
+  <p>Anonymous chat. No identity. No history.</p>
+
+  <select id="mood">
+    <option value="talk">😊 Just Talk</option>
+    <option value="lonely">😞 Lonely</option>
+    <option value="stressed">😰 Stressed</option>
+    <option value="confess">🤐 Confession</option>
+  </select>
+
+  <button onclick="start()">Start Anonymous Chat</button>
+</div>
+
+<script>
+function start() {
+  localStorage.setItem("mood", document.getElementById("mood").value);
+  window.location.href = "chat.html";
+}
+</script>
+
+</body>
+</html>

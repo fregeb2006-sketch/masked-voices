@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Anonymous Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Your Mask: <span id="mask"></span></h2>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type anonymously...">
+<button onclick="send()">Send</button>
+<button onclick="exit()">Exit</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+const mask = "Mask#" + Math.floor(Math.random() * 9999);
+document.getElementById("mask").innerText = mask;
+
+socket.emit("join", localStorage.getItem("mood"));
+
+function send() {
+  let m = document.getElementById("msg").value;
+  if(m.trim() !== "") {
+    socket.emit("msg", mask + ": " + m);
+  }
+  document.getElementById("msg").value = "";
+}
+
+socket.on("msg", data => {
+  document.getElementById("chat").innerHTML += `<p>${data}</p>`;
+});
+
+function exit() {
+  socket.disconnect();
+  window.location.href = "/";
+}
+</script>
+
+</body>
+</html>
